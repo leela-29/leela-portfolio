@@ -1,0 +1,263 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --color-gold: var(--gold);
+  --color-primary-glow: var(--primary-glow);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Leela — The Series: a dark, cinematic streaming look. Dark only. */
+:root {
+  color-scheme: dark;
+  --radius: 1.25rem;
+  --background: oklch(0.115 0.006 20);
+  --foreground: oklch(0.965 0.006 80);
+  --card: oklch(0.165 0.008 20);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.585 0.235 26);
+  --primary-foreground: oklch(0.985 0 0);
+  --primary-glow: oklch(0.7 0.2 18);
+  --gold: oklch(0.83 0.125 85);
+  --secondary: oklch(0.25 0.008 20);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.2 0.008 20);
+  --muted-foreground: oklch(0.72 0.012 60);
+  --accent: oklch(0.27 0.03 22);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.585 0.235 26);
+  --chart-1: var(--primary);
+  --chart-2: oklch(0.7 0.12 200);
+  --chart-3: oklch(0.72 0.17 150);
+  --chart-4: var(--gold);
+  --chart-5: oklch(0.6 0.2 300);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --tile-red: linear-gradient(140deg, oklch(0.5 0.22 25), oklch(0.26 0.12 15));
+  --tile-teal: linear-gradient(140deg, oklch(0.62 0.11 215), oklch(0.3 0.07 240));
+  --tile-green: linear-gradient(140deg, oklch(0.66 0.17 150), oklch(0.32 0.09 160));
+  --tile-amber: linear-gradient(140deg, oklch(0.78 0.15 80), oklch(0.42 0.12 50));
+  --tile-violet: linear-gradient(140deg, oklch(0.5 0.2 300), oklch(0.24 0.1 290));
+  --tile-ink: linear-gradient(140deg, oklch(0.3 0.03 260), oklch(0.16 0.02 260));
+  --glow-stage: radial-gradient(ellipse 70% 55% at 50% 0%, oklch(0.4 0.17 15 / 55%), transparent 70%);
+  --glow-portrait: radial-gradient(circle at 50% 35%, oklch(0.5 0.22 20 / 70%), oklch(0.16 0.05 15) 70%);
+  --glass-fill: linear-gradient(180deg, oklch(1 0 0 / 17%), oklch(1 0 0 / 3%) 45%, oklch(1 0 0 / 9%));
+  --shadow-glass:
+    inset 0 1px 0 oklch(1 0 0 / 50%), inset 0 -1px 0 oklch(1 0 0 / 12%),
+    inset 0 0 20px oklch(1 0 0 / 7%), 0 14px 34px -14px oklch(0 0 0 / 75%);
+  --shadow-poster: 0 24px 50px -20px oklch(0 0 0 / 80%);
+  --shadow-glow: 0 0 40px -6px oklch(0.585 0.235 26 / 65%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@keyframes title-in {
+  0% { opacity: 0; transform: scale(1.35); letter-spacing: 0.3em; filter: blur(10px); }
+  100% { opacity: 1; transform: scale(1); letter-spacing: 0.04em; filter: blur(0); }
+}
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.92); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+@keyframes nudge {
+  0%, 100% { transform: translateX(-2px); }
+  50% { transform: translateX(3px); }
+}
+@keyframes drop-in {
+  0% { opacity: 0; transform: translateY(-24px) scale(0.9, 1.15); }
+  60% { opacity: 1; transform: translateY(3px) scale(1.03, 0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+@utility animate-glow {
+  animation: glow-pulse 5s ease-in-out infinite;
+}
+@utility animate-breathe {
+  animation: breathe 7s ease-in-out infinite;
+}
+@utility animate-nudge {
+  animation: nudge 1.4s ease-in-out infinite;
+}
+@utility animate-drop-in {
+  animation: drop-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* Organic, hand-cut shapes used instead of plain rectangles. */
+@utility blob {
+  border-radius: 62% 38% 55% 45% / 46% 54% 46% 54%;
+}
+@utility blob-alt {
+  border-radius: 42% 58% 40% 60% / 56% 44% 56% 44%;
+}
+@utility leaf {
+  border-radius: 2.5rem 0.75rem 2.5rem 0.75rem;
+}
+@utility leaf-alt {
+  border-radius: 0.75rem 2.5rem 0.75rem 2.5rem;
+}
+/* Liquid glass: see-through, blurred, with a bright rim like a water drop. */
+@utility glass {
+  background-color: oklch(0.115 0.006 20 / 55%);
+  background-image: var(--glass-fill);
+  border: 1px solid oklch(1 0 0 / 20%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: var(--shadow-glass);
+}
+@utility glass-drop {
+  border: 1px solid transparent;
+  &:hover, &:focus-visible {
+    background-image: var(--glass-fill);
+    border-color: oklch(1 0 0 / 22%);
+    box-shadow: var(--shadow-glass);
+  }
+}
+@utility animate-title-in {
+  animation: title-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+@utility delay-1 { animation-delay: 0.9s; }
+@utility delay-2 { animation-delay: 1.3s; }
+@utility delay-3 { animation-delay: 1.7s; }
+@utility bg-stage {
+  background-image: var(--glow-stage);
+}
+@utility bg-portrait {
+  background-image: var(--glow-portrait);
+}
+@utility shadow-poster {
+  box-shadow: var(--shadow-poster);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+@utility numeral-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--primary);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-title-in, .animate-fade-up, .animate-float, .animate-glow, .animate-breathe, .animate-nudge, .animate-drop-in { animation: none; }
+}

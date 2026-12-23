@@ -17,6 +17,7 @@ import certPhotoshop from "@/assets/cert-photoshop.jpg.asset.json";
 
 /** The professional suit photo: used at the top of the page and in About Me. */
 export const portraitUrl = portrait.url;
+export const resumeUrl = "/resume/LeelaDevi_Resume_Updated.pdf";
 
 export const photoIntro = {
   tagline: "No plot. No particular theme. Just moments worth keeping.",

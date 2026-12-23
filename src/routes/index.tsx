@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Play, Plus, Users } from "lucide-react";
 import { Rail } from "@/components/portfolio/rail";
 import { Intro } from "@/components/portfolio/intro";
+import { ResumeButton } from "@/components/portfolio/resume-button";
 import { Finale, Section } from "@/components/portfolio/sections";
 import { heroLinks, moments, portraitUrl, profiles, projects, roles, sectionMeta, type ProfileId } from "@/lib/portfolio-data";
 
@@ -111,6 +112,7 @@ function Index() {
                 >
                   <Plus className="size-5" /> My Work
                 </a>
+                <ResumeButton />
               </div>
               <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                 {heroLinks.map((l) => (

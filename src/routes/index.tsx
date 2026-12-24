@@ -46,7 +46,7 @@ function Index() {
               SERIES
             </span>
           </a>
-          <nav className="no-scrollbar hidden min-w-0 flex-1 justify-center gap-1 overflow-x-auto text-sm text-foreground/80 md:flex">
+          <nav className="no-scrollbar hidden min-w-0 flex-1 justify-start gap-1 overflow-x-auto text-sm text-foreground/80 md:flex">
             {[...profile.order.map((id) => ({ id, label: sectionMeta[id].label })), { id: "contact", label: "Contact" }].map(
               (item) => (
                 <a

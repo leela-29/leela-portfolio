@@ -102,6 +102,7 @@ export const projects = [
     ],
     tech: ["Gemini API", "ATS analysis", "OCR", "PDF.js"],
     links: [
+      { label: "Live site", href: "https://leela-29.github.io/x10think/" },
       {
         label: "Download",
         href: "https://drive.google.com/uc?export=download&id=1Mgkch7Z7gpDF06t1PqZFmGkbfJHhDbrz",

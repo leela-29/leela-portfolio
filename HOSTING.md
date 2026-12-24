@@ -18,7 +18,10 @@ Outside Lovable it needs these server-side settings, which are NOT in this folde
 they are private and are not available for export from Lovable Cloud:
 - `SUPABASE_SERVICE_ROLE_KEY` (saving enquiries)
 - `LOVABLE_API_KEY` (the notification email)
-Without them the rest of the site works, but the form shows "could not be sent".
+The server also requires `SUPABASE_URL` to connect to the database.
+Without these values the rest of the site works, but the form shows "could not be sent".
+On Vercel, add all three values in Project Settings → Environment Variables for
+Production, then redeploy. Add them to Preview too if you test preview deployments.
 To use the form elsewhere, point `src/lib/contact.functions.ts` at your own database and
 email service, or remove `<ContactForm />` from `src/components/portfolio/sections.tsx`.
 

@@ -53,7 +53,7 @@ function Originals() {
         {projects.map((p, i) => (
           <li
             key={p.title}
-            className="flex w-[85vw] max-w-md shrink-0 snap-start flex-col overflow-hidden rounded-[2.5rem] rounded-tr-lg border bg-card shadow-poster transition duration-300 hover:-translate-y-1 hover:border-primary/60"
+            className="flex w-[85vw] max-w-md shrink-0 snap-start scroll-ml-5 flex-col overflow-hidden rounded-[2.5rem] rounded-tr-lg border bg-card shadow-poster transition duration-300 hover:-translate-y-1 hover:border-primary/60 sm:scroll-ml-10"
           >
             <div className="relative flex h-44 items-end rounded-br-[5rem] p-6" style={{ backgroundImage: p.tile }}>
               <span className="absolute top-5 left-6 text-xs font-semibold tracking-[0.25em] text-foreground/80 uppercase">
